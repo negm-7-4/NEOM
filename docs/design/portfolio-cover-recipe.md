@@ -10,6 +10,14 @@ and `scripts/render-cover.mjs` (`npm run cover`). It captures real screenshots o
 site with Playwright, drops them into CSS device mockups, and renders 1x + @2x PNG.
 New cover = copy the config, change copy/screens; new size = re-place absolute positions.
 
+**Palette rule (user preference):** the reusable part of this recipe is the *structure*
+(layout, hierarchy, device cluster, effects stack, content formula). When applying it to
+the user's own product/portfolio, use **that project's brand palette and fonts**, not the
+violet→blue tokens in §3 — those are only the default when no brand exists. Map the
+recipe's "one gradient keyword" to the brand's own single accent. Example: the portfolio
+cover uses steel navy + white with one periwinkle Playfair-italic keyword (from its
+`src/index.css`), a brushed-steel ribbon and the site's diagonal light streaks.
+
 ---
 
 ## 1. Canvas & safe zones
