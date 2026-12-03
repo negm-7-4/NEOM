@@ -9,6 +9,16 @@ lots of sections, design systems, and (variant B) mobile apps.
 
 **Palette rule:** structure is reusable; colours come from the product's own UI.
 
+**Reference implementation (start here, don't rebuild from scratch):** `marketing/kit/` in this
+repo (`capture.cjs`, `render.cjs`, `isometric.css`, `isometric.js` + README). Three covers are
+built on it:
+- `marketing/covers/neom-landing/`: variant A, RTL (+24°), light-only site.
+- `negm-7-4/negmcore` → `marketing/covers/negmcore-web/`: variant A, 3D site captured through
+  its `/#qa` seek hook.
+- `negm-7-4/negmcore` → `marketing/covers/negmcore-app/`: variant B, 11 × 6 iPhone 13/14 board.
+
+New cover = copy the closest `cover.html`, swap the brand tokens and the column data.
+
 ---
 
 ## 1. What makes it work
@@ -90,6 +100,18 @@ Same HTML + Playwright pipeline (see `negm-7-4/portfolio` → `scripts/render-co
 - Mobile web/Flutter web: capture at 390 × 844, DSF 3, per route.
 - Native Flutter app: export screens via `flutter screenshot` / integration test
   `takeScreenshot`, or simulator captures — then the same HTML board.
+
+Lessons from the reference builds:
+- **Pin the board height** (`--board-h`). Otherwise the tallest column sets it, and lengthening
+  one column re-centres the whole board and leaves a bare corner.
+- Use `--zoom` to fit the board to the canvas. Re-sizing every card is slower and drifts.
+- Every column must cross both canvas edges. After a −24° turn, the right-hand columns'
+  bottoms rise into view first.
+- Smooth-scroll sites (Lenis) ignore `window.scrollTo`. Seek through the site's own hook.
+  Reveal-on-scroll sections are blank in full-page captures, so capture viewports instead.
+- RTL products: rotate +24° and keep Arabic copy inside cards `dir="rtl"`.
+- A light-only product gets no fake dark twin. Get the contrast from the brand's darkest
+  colour (the stage) and a brand-colour card instead.
 
 ## 7. Checklist
 

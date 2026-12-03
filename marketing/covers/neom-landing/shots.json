@@ -1,0 +1,146 @@
+{
+  "baseUrl": "http://localhost:3100",
+  "outDir": "screens",
+  "shots": [
+    {
+      "name": "d-hero",
+      "viewport": [
+        1440,
+        900
+      ],
+      "bootMs": 5000,
+      "waitMs": 1000
+    },
+    {
+      "name": "d-benefits",
+      "viewport": [
+        1440,
+        900
+      ],
+      "bootMs": 4000,
+      "scrollTo": "#benefits-heading",
+      "waitMs": 2500
+    },
+    {
+      "name": "d-registration",
+      "viewport": [
+        1440,
+        900
+      ],
+      "bootMs": 4000,
+      "scrollTo": "#registration",
+      "waitMs": 2500
+    },
+    {
+      "name": "m-hero",
+      "viewport": [
+        390,
+        844
+      ],
+      "scale": 2,
+      "mobile": true,
+      "bootMs": 5000,
+      "waitMs": 1000
+    },
+    {
+      "name": "m-benefits",
+      "viewport": [
+        390,
+        844
+      ],
+      "scale": 2,
+      "mobile": true,
+      "bootMs": 4000,
+      "scrollTo": "#benefits-heading",
+      "waitMs": 2500
+    },
+    {
+      "name": "m-registration",
+      "viewport": [
+        390,
+        844
+      ],
+      "scale": 2,
+      "mobile": true,
+      "bootMs": 4000,
+      "scrollTo": "#registration",
+      "waitMs": 2500
+    },
+    {
+      "name": "d-form-2",
+      "viewport": [
+        1440,
+        900
+      ],
+      "bootMs": 4000,
+      "waitMs": 2500,
+      "run": "window.scrollTo(0, document.querySelector('#registration').getBoundingClientRect().top + window.scrollY + 760)"
+    },
+    {
+      "name": "d-form-3",
+      "viewport": [
+        1440,
+        900
+      ],
+      "bootMs": 4000,
+      "waitMs": 2500,
+      "run": "window.scrollTo(0, document.querySelector('#registration').getBoundingClientRect().top + window.scrollY + 1500)"
+    },
+    {
+      "name": "d-errors",
+      "viewport": [
+        1440,
+        900
+      ],
+      "bootMs": 4000,
+      "waitMs": 2500,
+      "run": "(document.querySelector('#registration form').requestSubmit(), new Promise(r => setTimeout(r, 900)))"
+    },
+    {
+      "name": "d-footer",
+      "viewport": [
+        1440,
+        900
+      ],
+      "bootMs": 4000,
+      "waitMs": 2500,
+      "run": "window.scrollTo(0, document.documentElement.scrollHeight)"
+    },
+    {
+      "name": "m-form-2",
+      "viewport": [
+        390,
+        844
+      ],
+      "bootMs": 4000,
+      "waitMs": 2500,
+      "scale": 2,
+      "mobile": true,
+      "run": "window.scrollTo(0, document.querySelector('#registration').getBoundingClientRect().top + window.scrollY + 1500)"
+    },
+    {
+      "name": "m-errors",
+      "viewport": [
+        390,
+        844
+      ],
+      "bootMs": 4000,
+      "waitMs": 2500,
+      "scale": 2,
+      "mobile": true,
+      "run": "(document.querySelector('#registration form').requestSubmit(), new Promise(r => setTimeout(r, 900)))"
+    },
+    {
+      "name": "m-footer",
+      "viewport": [
+        390,
+        844
+      ],
+      "bootMs": 4000,
+      "waitMs": 2500,
+      "scale": 2,
+      "mobile": true,
+      "run": "window.scrollTo(0, document.documentElement.scrollHeight)"
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+<!doctype html>
+<!--
+  NEOM MBA registration landing — isometric screens grid cover (Dribbble 1600 × 1200).
+  Brand: src/app/globals.css on the landing branch — ivory / cream / sand surfaces,
+  charcoal text, one verdant accent, IBM Plex Sans Arabic, radius 28, glass panels.
+  RTL product → the board rotates the other way (+24°): it rises to the left, the
+  direction an Arabic reader's eye travels.
+  The site ships a light theme only, so the dark contrast comes from the brand's
+  own charcoal stage and the verdant brand card — not from an invented dark mode.
+  Screens: node ../../kit/capture.cjs shots.json   (site served on :3100)
+  Render:  node ../../kit/render.cjs cover.html
+-->
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <title>NEOM MBA — Landing cover</title>
+    <link rel="stylesheet" href="../../kit/isometric.css" />
+    <style>
+      @font-face {
+        font-family: "IBM Plex Sans Arabic";
+        font-weight: 400;
+        src: url("fonts/ibm-plex-arabic-400.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "IBM Plex Sans Arabic";
+        font-weight: 700;
+        src: url("fonts/ibm-plex-arabic-700.woff2") format("woff2");
+      }
+
+      :root {
+        --ivory: #fbf8f2;
+        --cream: #f3ebdd;
+        --sand: #e3d3b8;
+        --sand-deep: #c6ae86;
+        --charcoal: #1c211e;
+        --charcoal-soft: #39413a;
+        --muted: #6a7268;
+        --verdant: #2f6b4f;
+        --verdant-light: #4e8f6c;
+        --verdant-pale: #e6efe8;
+
+        --stage: var(--charcoal);
+        --glow: rgba(78, 143, 108, 0.16);
+        --rot: 24deg;
+        --gap: 40px;
+        --radius: 26px;
+        --card-light: var(--ivory);
+        --card-dark: var(--verdant);
+        --shadow: 0 40px 80px rgba(8, 12, 10, 0.5);
+        --zoom: 0.6;
+        --shift-x: 0px;
+        --shift-y: 0px;
+        --board-h: 3200px;
+      }
+
+      /* The board is a picture, not reading order: lay columns out LTR so offsets read
+         the same as in every other cover; Arabic text inside cards stays RTL. */
+      .board {
+        direction: ltr;
+      }
+      .brand,
+      .system {
+        direction: rtl;
+        font-family: "IBM Plex Sans Arabic", sans-serif;
+      }
+
+      .brand {
+        height: 100%;
+        padding: 44px 52px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        color: var(--ivory);
+        background:
+          radial-gradient(ellipse 70% 80% at 85% 0%, rgba(251, 248, 242, 0.14), transparent 60%),
+          var(--verdant);
+      }
+      .brand .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .brand .capsule {
+        padding: 9px 18px;
+        border: 1px solid rgba(251, 248, 242, 0.28);
+        border-radius: 999px;
+        background: rgba(251, 248, 242, 0.1);
+        font-size: 15px;
+      }
+      .brand .wordmark {
+        direction: ltr;
+        font: 700 22px/1 "IBM Plex Sans Arabic", sans-serif;
+        letter-spacing: 0.32em;
+      }
+      .brand h1 {
+        font-size: 58px;
+        line-height: 1.25;
+        font-weight: 700;
+      }
+      .brand .focal {
+        direction: ltr;
+        display: inline-block;
+        margin-top: 6px;
+        padding: 0 26px;
+        border: 1px solid rgba(251, 248, 242, 0.35);
+        border-radius: 28px;
+        background: rgba(251, 248, 242, 0.12);
+        font: 700 96px/1.15 "IBM Plex Sans Arabic", sans-serif;
+        letter-spacing: 0.06em;
+      }
+      .brand .bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid rgba(251, 248, 242, 0.22);
+        padding-top: 18px;
+        font-size: 17px;
+        color: var(--verdant-pale);
+      }
+      .brand .stack {
+        direction: ltr;
+        font-size: 14px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        opacity: 0.8;
+      }
+
+      .tagline {
+        direction: rtl;
+        height: 100%;
+        padding: 40px 44px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        font-family: "IBM Plex Sans Arabic", sans-serif;
+        color: var(--ivory);
+        background:
+          radial-gradient(ellipse 80% 70% at 10% 100%, rgba(78, 143, 108, 0.55), transparent 65%),
+          var(--verdant);
+      }
+      .tagline .org {
+        font-size: 15px;
+        line-height: 1.6;
+        color: var(--verdant-pale);
+        max-width: 30ch;
+      }
+      .tagline .line {
+        font-size: 60px;
+        line-height: 1.2;
+        font-weight: 700;
+      }
+      .tagline .line span {
+        direction: ltr;
+        unicode-bidi: isolate;
+        letter-spacing: 0.12em;
+      }
+
+      .system {
+        height: 100%;
+        padding: 34px 40px;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        gap: 20px;
+        color: var(--charcoal);
+      }
+      .system .label {
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .system .swatches {
+        align-self: center;
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 10px;
+      }
+      .system .swatches i {
+        height: 74px;
+        border-radius: 16px;
+        box-shadow: inset 0 0 0 1px rgba(28, 33, 30, 0.1);
+      }
+      .system .type {
+        display: flex;
+        align-items: flex-end;
+        gap: 28px;
+        border-top: 1px solid var(--sand);
+        padding-top: 16px;
+      }
+      .system .specimen {
+        font-size: 92px;
+        line-height: 0.95;
+        font-weight: 700;
+      }
+      .system .spec {
+        font-size: 15px;
+        line-height: 1.75;
+        color: var(--charcoal-soft);
+      }
+      .system .spec b {
+        display: block;
+        direction: ltr;
+        text-align: right;
+        font-size: 18px;
+        color: var(--charcoal);
+      }
+    </style>
+  </head>
+  <body data-width="1600" data-height="1200">
+    <div class="stage"><div class="board"></div></div>
+
+    <script src="../../kit/isometric.js"></script>
+    <script>
+      // Copy is the site's own (src/content/site.ts). Wordmark is typographic, as on the site.
+      const brand = `
+        <div class="brand">
+          <div class="top">
+            <span class="wordmark">NEOM</span>
+            <span class="capsule">مركز نيوم للتدريب والتعليم المعتمد</span>
+          </div>
+          <div>
+            <h1>التسجيل في برنامج<br>ماجستير إدارة الأعمال</h1>
+            <span class="focal">MBA</span>
+          </div>
+          <div class="bottom">
+            <span>نموذج تسجيل يصل مباشرة إلى المركز</span>
+            <span class="stack">Arabic RTL · 3D glass</span>
+          </div>
+        </div>`;
+
+      const system = `
+        <div class="system">
+          <div class="label">نظام التصميم — globals.css</div>
+          <div class="swatches">
+            <i style="background:#fbf8f2"></i><i style="background:#f3ebdd"></i><i style="background:#e3d3b8"></i>
+            <i style="background:#c6ae86"></i><i style="background:#4e8f6c"></i><i style="background:#2f6b4f"></i>
+            <i style="background:#1c211e"></i>
+          </div>
+          <div class="type">
+            <div class="specimen">أبجد</div>
+            <div class="spec"><b>IBM Plex Sans Arabic 700 / 400</b>زجاج بطبقات · حواف 28 · لون أخضر واحد</div>
+          </div>
+        </div>`;
+
+      const tagline = `
+        <div class="tagline">
+          <div class="org">مركز نيوم للتدريب والتعليم المعتمد وتنمية الموارد البشرية</div>
+          <div class="line"><span>NEOM</span> .. معك<br>.. للارتقاء</div>
+        </div>`;
+
+      const D = (name, extra = {}) => ({ type: "screen", src: `screens/${name}.jpg`, w: 640, h: 400, theme: "light", ...extra });
+      const B = (name, extra = {}) => D(name, { w: 800, h: 500, ...extra });
+      // Detail crop: magnify one region of a page (pos = the point that stays put).
+      const Z = (name, pos, zoom, w = 640, h = 400) => ({ type: "screen", src: `screens/${name}.jpg`, w, h, theme: "light", pos, zoom });
+
+      // Phones start at the page's own top, so a status strip in the page's colour sits under the notch.
+      const STATUS = {
+        "m-hero": "#abc5d4", "m-benefits": "#e1dcd2", "m-registration": "#f4ecdf",
+        "m-form-2": "#efe7d8", "m-errors": "#dab9ae", "m-footer": "#c9c4b8",
+      };
+      const MIDNIGHT = "#1d1f24";
+      const STARLIGHT = "#e9e4dc";
+      const M = (name, finish) => ({ type: "phone", src: `screens/${name}.jpg`, w: 214, finish, status: STATUS[name] });
+
+      // Named crops, so each column can mix full pages with close-ups.
+      const H = () => D("d-hero"), BE = () => D("d-benefits"), R = () => D("d-registration");
+      const F2 = () => D("d-form-2"), F3 = () => D("d-form-3"), E = () => D("d-errors"), FO = () => D("d-footer");
+      const Z_MBA = () => Z("d-hero", "47% 52%", 2.1);
+      const Z_CTA = () => Z("d-hero", "49% 80%", 2.4);
+      const Z_FOOT = () => Z("d-footer", "50% 72%", 1.6);
+      const HTML = (html, theme, w = 640, h = 400) => ({ type: "html", html, w, h, theme });
+
+      buildBoard({
+        columns: [
+          { offset: -820, cards: [R(), FO(), H(), Z("d-benefits", "50% 30%", 1.6), E(), BE(), F2(), H(), R()] },
+          {
+            offset: -1040,
+            cards: [M("m-hero", STARLIGHT), M("m-form-2", MIDNIGHT), M("m-benefits", STARLIGHT), M("m-footer", MIDNIGHT),
+              M("m-errors", STARLIGHT), M("m-registration", MIDNIGHT), M("m-hero", STARLIGHT), M("m-benefits", MIDNIGHT)],
+          },
+          { offset: -520, cards: [F2(), BE(), H(), HTML(tagline, "dark"), Z_FOOT(), E(), BE(), F3()] },
+          {
+            offset: -720,
+            cards: [B("d-benefits"), Z("d-errors", "62% 50%", 1.7, 800, 500), B("d-registration"), HTML(brand, "dark", 800, 500),
+              B("d-hero"), Z("d-benefits", "50% 30%", 1.6, 800, 500), B("d-form-3")],
+          },
+          { offset: -440, cards: [FO(), H(), HTML(system, "light"), Z_CTA(), BE(), R(), E(), BE()] },
+          {
+            offset: -780,
+            cards: [M("m-benefits", MIDNIGHT), M("m-errors", STARLIGHT), M("m-registration", MIDNIGHT), M("m-hero", STARLIGHT),
+              M("m-form-2", MIDNIGHT), M("m-footer", STARLIGHT), M("m-benefits", MIDNIGHT), M("m-registration", STARLIGHT),
+              M("m-hero", MIDNIGHT)],
+          },
+          { offset: -580, cards: [E(), F3(), Z_MBA(), H(), FO(), R(), F2(), BE(), E()] },
+          {
+            offset: -900,
+            cards: [M("m-registration", STARLIGHT), M("m-hero", MIDNIGHT), M("m-footer", STARLIGHT), M("m-benefits", MIDNIGHT),
+              M("m-errors", STARLIGHT), M("m-form-2", MIDNIGHT), M("m-hero", STARLIGHT), M("m-registration", MIDNIGHT)],
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>
