@@ -13,8 +13,9 @@ lots of sections, design systems, and (variant B) mobile apps.
 repo (`capture.cjs`, `render.cjs`, `isometric.css`, `isometric.js` + README). Three covers are
 built on it:
 - `marketing/covers/neom-landing/`: variant A, RTL (+24°), light-only site.
-- `negm-7-4/negmcore` → `marketing/covers/negmcore-web/`: variant A, 3D site captured through
-  its `/#qa` seek hook.
+- `negm-7-4/negmcore` → `marketing/covers/negmcore-web/`: variant A on a dark board, EN + AR
+  desktop sections side by side plus phones, built from the site's sweep contact sheets
+  (`slice.py`), with a wordmark card and a tokens card.
 - `negm-7-4/negmcore` → `marketing/covers/negmcore-app/`: variant B, 11 × 6 iPhone 13/14 board.
 
 New cover = copy the closest `cover.html`, swap the brand tokens and the column data.
@@ -111,7 +112,14 @@ Lessons from the reference builds:
   Reveal-on-scroll sections are blank in full-page captures, so capture viewports instead.
 - RTL products: rotate +24° and keep Arabic copy inside cards `dir="rtl"`.
 - A light-only product gets no fake dark twin. Get the contrast from the brand's darkest
-  colour (the stage) and a brand-colour card instead.
+  colour (the stage) and a brand-colour card instead. A dark-only product does the reverse: its
+  one light section (pricing, a form) is the light card.
+- Bilingual products: the EN and AR versions of the same section are the "twins", in place of
+  light/dark.
+- Capture the version the client calls final. A stale branch on GitHub misses the sections that
+  matter, so ask where the latest build lives before capturing.
+- Keep the hero and the brand card in the middle with `--shift-x` and the centre column's offset.
+  Write column lists by hand where a phase pattern would repeat a section next to itself.
 
 ## 7. Checklist
 
