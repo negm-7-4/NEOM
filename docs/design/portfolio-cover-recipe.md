@@ -4,6 +4,12 @@ Reverse-engineered from a Nafezly gig cover ("Professional Portfolio Website", 1
 Use this recipe whenever asked for a gig/service cover, portfolio banner, product hero,
 or social banner "in the same style". Colors below were pixel-sampled from the source.
 
+**Reference implementation (start here, don't rebuild from scratch):**
+`negm-7-4/portfolio` → `marketing/cover/` (`cover.html` template + `cover.config.json`)
+and `scripts/render-cover.mjs` (`npm run cover`). It captures real screenshots of the
+site with Playwright, drops them into CSS device mockups, and renders 1x + @2x PNG.
+New cover = copy the config, change copy/screens; new size = re-place absolute positions.
+
 ---
 
 ## 1. Canvas & safe zones
