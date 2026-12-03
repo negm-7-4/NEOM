@@ -113,6 +113,18 @@ Reuse `negm-7-4/portfolio` → `scripts/render-cover.mjs` pattern: capture real 
 (desktop 1440 wide, full-page or 2 viewports tall for the browser; tablet 834 for the second
 device), place them in CSS frames with the transforms above, render @2x.
 
+**Reference implementation:** `marketing/covers/chronos/cover.html` in this repo (watch site:
+studio black + champagne gold, Cormorant Garamond). It renders with `marketing/kit/render.cjs`.
+Notes from that build:
+- Wide screenshots (about 2:1) make short browsers. Push the browser lower so it stands on the
+  floor, and let the atmosphere fill the space above it.
+- The client's own product render, blended with `mix-blend-mode: screen` and a radial mask,
+  makes a convincing industry atmosphere with no stock imagery.
+- `-webkit-box-reflect` gives floor reflections that follow each device's 3D transform.
+- Keep light streaks out of the text column. They cut through the headline.
+- Do not repeat the site's own hero headline in the cover headline when the hero screen is
+  on the cover too.
+
 ## 9. Checklist
 
 - [ ] One headline, one paragraph, no icon rows.

@@ -1,0 +1,381 @@
+<!doctype html>
+<!--
+  CHRONOS Atelier — cinematic case-study cover (1600 × 1000, Behance / portfolio).
+  Recipe: docs/design/cinematic-case-study-recipe.md — serif headline, two real screens in
+  perspective on a glossy floor, atmosphere from the client's industry (watchmaking: thin
+  light streaks, metal haze, the watch itself as a ghost behind the screens).
+  Brand: the site's own — studio black, champagne gold used once per line, cream panels,
+  Cormorant Garamond (display, gold italic accent word), Manrope (text), IBM Plex Mono (labels).
+  Screens: captures of the running site (home hero, Act 09 "The craftsmanship") and one of its
+  product renders, recovered from the build session — see README.md.
+  Render: node ../../kit/render.cjs cover.html
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>CHRONOS Atelier — Case-study cover</title>
+    <style>
+      @font-face {
+        font-family: "Cormorant Garamond";
+        font-weight: 300 700;
+        font-style: normal;
+        src: url("fonts/cormorant-garamond-latin-wght-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Cormorant Garamond";
+        font-weight: 300 700;
+        font-style: italic;
+        src: url("fonts/cormorant-garamond-latin-wght-italic.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Manrope";
+        font-weight: 200 800;
+        src: url("fonts/manrope-latin-wght-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "IBM Plex Mono";
+        font-weight: 400;
+        src: url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "IBM Plex Mono";
+        font-weight: 500;
+        src: url("fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+      }
+
+      :root {
+        --black: #010101;
+        --studio: #0a0a0b;
+        --chrome: #161618;
+        --gold: #c9b07f; /* the site's italic accent ("system.", "by hand.") */
+        --gold-deep: #8f7a52;
+        --cream: #efebe3;
+        --cream-2: #d8ccb2;
+        --muted: #a29f99;
+        --hair: rgba(239, 235, 227, 0.14);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        width: 1600px;
+        height: 1000px;
+        overflow: hidden;
+        background: var(--black);
+      }
+
+      .canvas {
+        position: relative;
+        width: 1600px;
+        height: 1000px;
+        overflow: hidden;
+        background:
+          radial-gradient(ellipse 70% 60% at 68% 38%, #121110 0%, transparent 70%),
+          radial-gradient(ellipse 120% 90% at 50% 50%, var(--studio) 40%, var(--black) 100%);
+      }
+
+      /* 1 — the watch itself, as a dim ghost rising behind the screens (screen blend drops its black). */
+      .ghost {
+        position: absolute;
+        left: 820px;
+        top: -260px;
+        width: 1040px;
+        height: 1040px;
+        object-fit: cover;
+        opacity: 0.3;
+        mix-blend-mode: screen;
+        filter: saturate(0.7) contrast(1.05);
+        -webkit-mask-image: radial-gradient(circle at 50% 46%, #000 30%, transparent 66%);
+        mask-image: radial-gradient(circle at 50% 46%, #000 30%, transparent 66%);
+      }
+
+      /* 2 — light streaks: the thin diagonal glints that run across polished steel. */
+      .streak {
+        position: absolute;
+        left: 300px;
+        width: 1700px;
+        height: 1.5px;
+        transform-origin: 0 50%;
+        transform: rotate(-28deg);
+        background: linear-gradient(90deg, transparent 0%, rgba(233, 214, 170, 0.5) 45%, rgba(255, 250, 238, 0.85) 52%, transparent 70%);
+        filter: blur(0.4px);
+      }
+      .streak.s1 { top: 860px; opacity: 0.55; }
+      .streak.s2 { top: 1010px; left: 520px; opacity: 0.35; }
+      .streak.s3 { top: 760px; left: 640px; opacity: 0.22; height: 1px; }
+      .beam {
+        position: absolute;
+        left: 420px;
+        top: 640px;
+        width: 1700px;
+        height: 150px;
+        transform-origin: 0 50%;
+        transform: rotate(-28deg);
+        background: linear-gradient(90deg, transparent 10%, rgba(201, 176, 127, 0.08) 50%, transparent 85%);
+        filter: blur(28px);
+      }
+
+      /* 3 — rim light behind the browser's top edge. */
+      .rim {
+        position: absolute;
+        left: 640px;
+        top: 150px;
+        width: 860px;
+        height: 260px;
+        background: radial-gradient(ellipse 50% 50% at 50% 60%, rgba(201, 176, 127, 0.22), transparent 70%);
+        filter: blur(30px);
+      }
+
+      /* 4 — glossy floor. */
+      .floor {
+        position: absolute;
+        left: 0;
+        top: 808px;
+        width: 1600px;
+        height: 192px;
+        background:
+          radial-gradient(ellipse 46% 120% at 62% 0%, rgba(201, 176, 127, 0.13), transparent 70%),
+          linear-gradient(180deg, rgba(20, 18, 15, 0.9), var(--black));
+      }
+      .floor::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent 8%, rgba(233, 214, 170, 0.35) 55%, transparent 92%);
+      }
+
+      /* 5 — devices. */
+      .browser {
+        position: absolute;
+        overflow: hidden;
+        border-radius: 12px;
+        background: var(--chrome);
+        box-shadow:
+          0 0 0 1px rgba(255, 255, 255, 0.08),
+          0 50px 90px rgba(0, 0, 0, 0.75),
+          0 0 60px rgba(201, 176, 127, 0.06);
+        -webkit-box-reflect: below 10px linear-gradient(transparent 62%, rgba(255, 255, 255, 0.2));
+      }
+      .browser .bar {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 36px;
+        padding: 0 16px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      .browser .bar i {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+      }
+      .browser .bar i:nth-child(1) { background: #ff5f57; }
+      .browser .bar i:nth-child(2) { background: #febc2e; }
+      .browser .bar i:nth-child(3) { background: #28c840; }
+      .browser .bar span {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 5px 22px;
+        border-radius: 7px;
+        background: rgba(255, 255, 255, 0.06);
+        font: 400 11px/1 "IBM Plex Mono", monospace;
+        letter-spacing: 0.04em;
+        color: rgba(239, 235, 227, 0.55);
+        white-space: nowrap;
+      }
+      .browser img {
+        display: block;
+        width: 100%;
+      }
+
+      .browser.main {
+        left: 560px;
+        top: 262px;
+        width: 1000px;
+        transform: perspective(2400px) rotateY(-9deg) rotateX(2deg);
+        transform-origin: 60% 50%;
+      }
+      .browser.second {
+        left: 452px;
+        top: 646px;
+        width: 500px;
+        border-radius: 10px;
+        transform: perspective(1800px) rotateY(16deg) rotateX(6deg) rotateZ(-2deg);
+        transform-origin: 30% 50%;
+        box-shadow:
+          0 0 0 1px rgba(255, 255, 255, 0.1),
+          0 40px 70px rgba(0, 0, 0, 0.85),
+          0 0 0 8px rgba(1, 1, 1, 0.35);
+      }
+      .browser.second .bar {
+        height: 28px;
+        gap: 6px;
+        padding: 0 12px;
+      }
+      .browser.second .bar i {
+        width: 8px;
+        height: 8px;
+      }
+      .browser.second .bar span {
+        padding: 4px 14px;
+        font-size: 9px;
+      }
+
+      /* 6 — text column. */
+      .copy {
+        position: absolute;
+        left: 72px;
+        top: 64px;
+        width: 470px;
+        color: var(--cream);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font: 600 13px/1 "Manrope", sans-serif;
+        letter-spacing: 0.32em;
+      }
+      .brand .mark {
+        display: flex;
+        gap: 4px;
+        padding: 7px 8px;
+        border: 1px solid rgba(201, 176, 127, 0.5);
+        border-radius: 50%;
+      }
+      .brand .mark b {
+        width: 3px;
+        height: 16px;
+        border-radius: 1px;
+        background: var(--gold);
+      }
+      .brand .light {
+        font-weight: 300;
+        color: rgba(239, 235, 227, 0.62);
+      }
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: 76px;
+        font: 500 11px/1 "IBM Plex Mono", monospace;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+      .eyebrow::before {
+        content: "";
+        width: 36px;
+        height: 1px;
+        background: var(--gold);
+        opacity: 0.6;
+      }
+      h1 {
+        margin-top: 26px;
+        font: 400 108px/0.96 "Cormorant Garamond", serif;
+        letter-spacing: -0.01em;
+        background: linear-gradient(180deg, #f6f2ea 0%, #e3d8c2 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      h1 em {
+        font-style: italic;
+        font-weight: 400;
+        background: linear-gradient(180deg, #dcc395 0%, #b39a68 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        padding-right: 0.08em;
+      }
+      .copy p {
+        margin-top: 30px;
+        max-width: 380px;
+        font: 400 18px/1.62 "Manrope", sans-serif;
+        color: var(--muted);
+      }
+      .copy p strong {
+        font-weight: 500;
+        color: var(--cream);
+      }
+      .credit {
+        position: absolute;
+        left: 72px;
+        bottom: 52px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        font: 400 11px/1 "IBM Plex Mono", monospace;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: rgba(239, 235, 227, 0.42);
+      }
+      .credit b {
+        font-weight: 500;
+        color: rgba(239, 235, 227, 0.72);
+      }
+
+      /* 7 — film grain against banding. */
+      .grain {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.07;
+        mix-blend-mode: overlay;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>");
+      }
+    </style>
+  </head>
+  <body data-width="1600" data-height="1000">
+    <div class="canvas">
+      <img class="ghost" src="screens/watch-render.jpg" alt="" />
+      <div class="beam"></div>
+      <div class="streak s1"></div>
+      <div class="streak s2"></div>
+      <div class="streak s3"></div>
+      <div class="rim"></div>
+      <div class="floor"></div>
+
+      <div class="browser main">
+        <div class="bar"><i></i><i></i><i></i><span>Act 09 — The craftsmanship · CHRONOS</span></div>
+        <img src="screens/craft-chamfers.jpg" alt="" />
+      </div>
+      <div class="browser second">
+        <div class="bar"><i></i><i></i><i></i><span>CHRONOS Atelier — C-01</span></div>
+        <img src="screens/home-hero.jpg" alt="" />
+      </div>
+
+      <div class="copy">
+        <div class="brand">
+          <span class="mark"><b></b><b></b></span>
+          <span>CHRONOS <span class="light">ATELIER</span></span>
+        </div>
+        <div class="eyebrow">C-01 Skeleton Automatic · Case study</div>
+        <h1>A watch,<br />assembled<br /><em>live.</em></h1>
+        <p>
+          A scroll-led 3D study of a fictional skeleton automatic: <strong>built and lit in the browser</strong>,
+          taken apart act by act, configured in its own boutique.
+        </p>
+      </div>
+
+      <div class="credit"><b>Design &amp; development — Negm</b><span>Fictional brand · 2026</span></div>
+      <div class="grain"></div>
+    </div>
+
+    <script>
+      const images = [...document.images].map((img) =>
+        img.complete ? Promise.resolve() : new Promise((r) => (img.onload = img.onerror = r)),
+      );
+      Promise.all([document.fonts.ready, ...images]).then(() => {
+        document.documentElement.dataset.ready = "true";
+      });
+    </script>
+  </body>
+</html>
