@@ -1,0 +1,32 @@
+{
+  "name": "eternal-bloom",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "An interactive short film: a bouquet assembled out of light, for one person.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/hanken-grotesk": "^6.0.1",
+    "@fontsource/aref-ruqaa": "^6.0.0",
+    "@fontsource/mrs-saint-delafield": "^6.0.0",
+    "@fontsource/rosarivo": "^6.0.0",
+    "gsap": "^3.15.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

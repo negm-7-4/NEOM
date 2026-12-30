@@ -1,0 +1,562 @@
+:root {
+  --obsidian: #050306;
+  --burgundy: #210713;
+  --crimson: #64102c;
+  --velvet: #c72d62;
+  --luminous: #ff6b9b;
+  --paper: #f1e4dc;
+  --silver: #b9adb6;
+
+  --display: 'Rosarivo', 'Aref Ruqaa', 'Times New Roman', serif;
+  --hand: 'Mrs Saint Delafield', 'Aref Ruqaa', cursive;
+  --text: 'Hanken Grotesk Variable', 'Aref Ruqaa', system-ui, sans-serif;
+
+  --edge: max(20px, env(safe-area-inset-right), env(safe-area-inset-left));
+  --foot: max(20px, env(safe-area-inset-bottom));
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--obsidian);
+  color: var(--paper);
+  font: 400 15px/1.5 var(--text);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+p,
+h1 {
+  margin: 0;
+  font-weight: 400;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--luminous);
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------- picture */
+
+.stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  overflow: clip; /* hidden boxes can still be scrolled by focus, which would slide the whole picture */
+}
+
+.picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 2.4s ease;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.picture[data-ready='true'] {
+  opacity: 1;
+}
+
+.picture:focus-visible {
+  outline-offset: -3px;
+}
+
+[data-phase='final'] .picture {
+  cursor: grab;
+}
+
+[data-phase='final'] .picture:active {
+  cursor: grabbing;
+}
+
+[data-phase='film'][data-idle='true'] {
+  cursor: none;
+}
+
+/* --------------------------------------------------------------- entry */
+
+.entry {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(50vh + 58px) var(--edge) var(--foot);
+  padding-top: calc(50dvh + 58px);
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+
+.entry[data-visible='true'] {
+  opacity: 1;
+}
+
+/* `inert` alone is not enough: an inert button still catches the pointer for its nearest live ancestor. */
+.entry[data-visible='false'] {
+  visibility: hidden;
+  transition: opacity 1.4s ease, visibility 0s 1.4s;
+}
+
+.entry[data-visible='false'] .entry-actions {
+  pointer-events: none;
+}
+
+.entry-name {
+  position: absolute;
+  inset-inline: var(--edge);
+  bottom: calc(50vh + 64px);
+  bottom: calc(50dvh + 64px);
+  font: 400 clamp(52px, 7vw, 92px) / 1.1 var(--hand);
+  color: var(--paper);
+}
+
+.entry-lines {
+  font: italic 400 clamp(21px, 2.1vw, 32px) / 1.42 var(--display);
+  letter-spacing: 0.002em;
+  text-wrap: balance;
+}
+
+.entry-lines span {
+  display: block;
+  animation: surface 2.6s 0.5s both ease;
+}
+
+.entry-lines span + span {
+  animation-delay: 2.1s;
+}
+
+.entry-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px 26px;
+  margin-top: clamp(28px, 5vh, 52px);
+  pointer-events: auto;
+  opacity: 0;
+  transition: opacity 1.6s 0.6s ease;
+}
+
+.entry-actions[data-ready='true'] {
+  opacity: 1;
+}
+
+.begin,
+.quiet {
+  min-height: 48px;
+  font-size: 16px;
+}
+
+.begin {
+  padding: 0 26px;
+  border-radius: 24px;
+  background: rgb(199 45 98 / 0.16);
+  box-shadow: inset 0 0 0 1px rgb(255 107 155 / 0.42);
+  transition: background-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+.begin:hover {
+  background: rgb(199 45 98 / 0.34);
+  box-shadow: inset 0 0 0 1px rgb(255 160 190 / 0.75);
+}
+
+.quiet {
+  color: var(--silver);
+  transition: color 0.4s ease;
+}
+
+.quiet:hover {
+  color: var(--paper);
+}
+
+/* ----------------------------------------------------------- narration */
+
+.narration {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.line {
+  position: absolute;
+  font: 400 clamp(20px, 2.85vw, 54px) / 1.24 var(--display);
+  text-shadow: 0 0 34px rgb(5 3 6 / 0.9), 0 0 6px rgb(5 3 6 / 0.55);
+  text-wrap: balance;
+  transition: opacity 1.4s ease;
+}
+
+.line[data-leaving='true'] {
+  opacity: 0;
+}
+
+.line p > span {
+  animation: surface 1.9s calc(var(--i) * 0.17s) both ease;
+}
+
+.line[data-place='opening'] {
+  inset-inline: var(--edge);
+  bottom: 17vh;
+  text-align: center;
+  font-style: italic;
+  font-size: clamp(21px, 2.1vw, 34px);
+}
+
+.line[data-place='left'],
+.line[data-place='final'] {
+  left: max(var(--edge), 5.5vw);
+  top: 50%;
+  width: min(23vw, 26em);
+  transform: translateY(-50%);
+}
+
+.line[data-place='right'] {
+  right: max(var(--edge), 3.5vw);
+  top: 50%;
+  width: min(19.5vw, 26em);
+  transform: translateY(-50%);
+}
+
+.line[data-place='final'] {
+  font-size: clamp(26px, 4vw, 78px);
+  line-height: 1.12;
+}
+
+.afterword {
+  margin-top: 0.5em;
+  font: 400 0.78em / 1.5 var(--hand);
+  text-align: left; /* keeps right-to-left lines on the same edge as the message above them */
+  color: #f4c3cf;
+  opacity: 0;
+  filter: blur(7px);
+  transition: opacity 1.9s ease, filter 1.9s ease;
+}
+
+.afterword + .afterword {
+  margin-top: 0.1em;
+}
+
+.afterword[data-said='true'] {
+  opacity: 1;
+  filter: none;
+}
+
+.signature {
+  margin-top: 0.28em;
+  font: 400 1.18em / 1.1 var(--hand);
+  color: #f4c3cf;
+  animation: surface 2.6s 2.2s both ease;
+}
+
+/* ------------------------------------------------------------ controls */
+
+.controls {
+  position: absolute;
+  right: calc(var(--edge) - 6px);
+  bottom: calc(var(--foot) - 6px);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.controls[data-visible='true'] {
+  opacity: 1;
+}
+
+.stage[data-idle='true'] .controls:not(:has(:focus-visible)) {
+  opacity: 0;
+}
+
+.control {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 22px;
+  color: #d9cdd3;
+  text-shadow: 0 0 12px rgb(5 3 6 / 0.9);
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.control:hover {
+  color: #fff;
+  background: rgb(255 210 224 / 0.09);
+}
+
+.control.icon {
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+
+.control svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.waves line {
+  transform-origin: center;
+  transform: scaleY(0.08);
+  transition: transform 0.6s ease;
+}
+
+.waves[data-on='true'] line {
+  transform: scaleY(0.5);
+  animation: hum 2.4s ease-in-out infinite alternate;
+}
+
+.waves[data-on='true'] line:nth-child(2) {
+  animation-delay: -0.9s;
+  animation-duration: 1.9s;
+}
+
+.waves[data-on='true'] line:nth-child(3) {
+  animation-delay: -1.7s;
+  animation-duration: 2.8s;
+}
+
+.waves[data-on='true'] line:nth-child(4) {
+  animation-delay: -0.4s;
+  animation-duration: 2.1s;
+}
+
+.hint {
+  position: absolute;
+  left: max(var(--edge), 5.5vw);
+  bottom: calc(var(--foot) + 8px);
+  color: var(--silver);
+  text-shadow: 0 0 12px rgb(5 3 6 / 0.9);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.6s ease;
+}
+
+.hint[data-visible='true'] {
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------ fallback */
+
+.fallback {
+  position: fixed;
+  inset: 0;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 4vw;
+  padding: var(--foot) max(var(--edge), 5vw);
+}
+
+.fallback img {
+  width: 100%;
+  height: auto;
+  max-height: 92vh;
+  object-fit: contain;
+}
+
+.fallback-words {
+  display: grid;
+  gap: 0.7em;
+  font: 400 clamp(20px, 2vw, 30px) / 1.4 var(--display);
+}
+
+.fallback-words .entry-name {
+  position: static;
+}
+
+.fallback-words h1 {
+  font: 400 clamp(34px, 4vw, 60px) / 1.15 var(--display);
+}
+
+.fallback-note {
+  margin-top: 1.4em;
+  font: 400 15px/1.6 var(--text);
+  color: var(--silver);
+}
+
+.fallback-note button {
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* -------------------------------------------------------------- phones */
+
+@media (max-aspect-ratio: 1/1) {
+  .line[data-place='left'],
+  .line[data-place='right'],
+  .line[data-place='final'] {
+    inset: auto var(--edge) calc(var(--foot) + 84px);
+    width: auto;
+    text-align: center;
+    transform: none;
+  }
+
+  .line[data-place='left'],
+  .line[data-place='right'] {
+    font-size: clamp(25px, 6.6vw, 38px);
+  }
+
+  .line[data-place='final'] {
+    font-size: clamp(33px, 9vw, 48px);
+  }
+
+  .afterword {
+    text-align: center;
+  }
+
+  .controls {
+    right: 50%;
+    transform: translateX(50%);
+    white-space: nowrap;
+  }
+
+  .control {
+    padding: 0 11px;
+  }
+
+  .hint {
+    inset-inline: var(--edge);
+    bottom: calc(var(--foot) + 46px);
+    text-align: center;
+    font-size: 14px;
+  }
+
+  .fallback {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    text-align: center;
+  }
+
+  .fallback img {
+    max-height: 60vh;
+  }
+}
+
+@media (max-width: 480px) {
+  .entry-actions {
+    flex-direction: column;
+  }
+}
+
+/* Small upright phones: everything has to fit between the light and the foot of the screen. */
+@media (max-height: 680px) and (max-aspect-ratio: 1/1) {
+  .entry {
+    padding-top: calc(50dvh + 36px);
+  }
+
+  .entry-actions {
+    gap: 2px;
+    margin-top: 22px;
+  }
+}
+
+/* Short, wide screens: phones held sideways. */
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .entry {
+    padding-top: calc(50dvh + 24px);
+  }
+
+  .entry-lines {
+    font-size: 18px;
+  }
+
+  .entry-actions {
+    margin-top: 14px;
+  }
+
+  .entry-name {
+    bottom: calc(50dvh + 24px);
+    font-size: 48px;
+  }
+
+  .hint {
+    display: none;
+  }
+}
+
+/* -------------------------------------------------------------- motion */
+
+@keyframes surface {
+  from {
+    opacity: 0;
+    filter: blur(7px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes hum {
+  from {
+    transform: scaleY(0.24);
+  }
+  to {
+    transform: scaleY(0.95);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes surface {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .waves[data-on='true'] line {
+    animation: none;
+  }
+
+  .line p > span {
+    animation-delay: 0s;
+  }
+}
